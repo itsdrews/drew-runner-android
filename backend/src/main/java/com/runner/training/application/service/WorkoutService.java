@@ -1,115 +1,96 @@
 package com.runner.training.application.service;
 
 import com.runner.training.application.dto.WorkoutInput;
+import com.runner.training.application.exception.NotFoundException;
+import com.runner.training.application.exception.UnauthorizedException;
+import com.runner.training.domain.model.User;
 import com.runner.training.domain.model.Workout;
 import com.runner.training.domain.repository.UserRepository;
 import com.runner.training.domain.repository.WorkoutRepository;
-
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
-import com.runner.training.domain.model.User;
-import org.springframework.security.core.Authentication;
 
 @Service
 public class WorkoutService {
 
+    static final String SESSION_EXPIRED = "Sessão expirada. Faça login novamente.";
+    static final String NOT_FOUND = "Treino não encontrado.";
+
     private final WorkoutRepository repository;
     private final UserRepository userRepository;
 
-    // Injeção de dependência via construtor (Boa prática)
-    public WorkoutService(WorkoutRepository repository,UserRepository userRepository) {
+    public WorkoutService(WorkoutRepository repository, UserRepository userRepository) {
         this.repository = repository;
         this.userRepository = userRepository;
     }
 
     private User getAuthenticatedUser() {
-    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-    if (authentication == null || !authentication.isAuthenticated()) {
-        throw new RuntimeException("Usuário não autenticado! (Contexto vazio)");
+        // Sem token (ou token inválido/expirado) o Spring deixa um usuário anônimo no contexto.
+        if (authentication == null
+                || authentication instanceof AnonymousAuthenticationToken
+                || !authentication.isAuthenticated()) {
+            throw new UnauthorizedException(SESSION_EXPIRED);
+        }
+
+        Object principal = authentication.getPrincipal();
+        if (principal instanceof User user) {
+            return user;
+        }
+
+        String email;
+        if (principal instanceof UserDetails userDetails) {
+            email = userDetails.getUsername();
+        } else if (principal instanceof String value) {
+            email = value;
+        } else {
+            throw new UnauthorizedException(SESSION_EXPIRED);
+        }
+
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UnauthorizedException(SESSION_EXPIRED));
     }
-
-    Object principal = authentication.getPrincipal();
-    String userEmail;
-
-    // Cenário A: O Principal é a sua Entidade User (Seu filtro carregou do banco)
-    if (principal instanceof User user) {
-        return user;
-    }
-    
-    // Cenário B: O Principal é um UserDetails do Spring (padrão)
-    if (principal instanceof UserDetails userDetails) {
-        userEmail = userDetails.getUsername();
-    } 
-    // Cenário C: O Principal é apenas uma String (Se o filtro for simples)
-    else if (principal instanceof String email) {
-        userEmail = email;
-    } else {
-        throw new RuntimeException("Tipo de principal desconhecido: " + principal.getClass());
-    }
-
-    // Busca final no banco para garantir que temos a Entidade Real
-    return userRepository.findByEmail(userEmail)
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado no banco: " + userEmail));
-}
 
     @Transactional
     public Workout scheduleWorkout(WorkoutInput input) {
-        // 1. Descobrimos quem está logado
         User currentUser = getAuthenticatedUser();
-
-        // 2. Criamos o treino associado a esse usuário
         Workout workout = new Workout(
                 input.title(),
                 input.dateTime(),
                 input.distanceInKm(),
                 input.durationInMinutes(),
-                currentUser 
-        );
-
+                currentUser);
         return repository.save(workout);
     }
 
     public List<Workout> findAll() {
-        // 1. Descobrimos quem está logado
-        User currentUser = getAuthenticatedUser();
-        
-        // 2. Buscamos APENAS os treinos dele
-        return repository.findAllByUser(currentUser);
+        return repository.findAllByUserOrderByDateTimeAsc(getAuthenticatedUser());
     }
 
-    // --- UPDATE (Novo) ---
     @Transactional
     public Workout updateWorkout(Long id, WorkoutInput input) {
         User user = getAuthenticatedUser();
-
-        // Busca segura: só retorna se for dono
         Workout workout = repository.findByIdAndUser(id, user)
-                .orElseThrow(() -> new RuntimeException("Treino não encontrado ou acesso negado."));
+                .orElseThrow(() -> new NotFoundException(NOT_FOUND));
 
-        // Atualiza os campos
-        workout.setTitle(input.title());
-        workout.setDateTime(input.dateTime());
-        workout.setDistanceInKm(input.distanceInKm());
-        workout.setDurationInMinutes(input.durationInMinutes());
-
+        // update() aplica as mesmas validações do construtor (B3).
+        workout.update(input.title(), input.dateTime(), input.distanceInKm(), input.durationInMinutes());
         return repository.save(workout);
     }
 
-    // --- DELETE (Novo) ---
     @Transactional
     public boolean deleteWorkout(Long id) {
         User user = getAuthenticatedUser();
-
         Workout workout = repository.findByIdAndUser(id, user)
-                .orElseThrow(() -> new RuntimeException("Treino não encontrado ou acesso negado."));
-
+                .orElseThrow(() -> new NotFoundException(NOT_FOUND));
         repository.delete(workout);
-        return true; // Retorna true confirmando a exclusão
+        return true;
     }
-    
-    
 }

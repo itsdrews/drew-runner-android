@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "workouts")
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Workout {
 
@@ -24,8 +23,20 @@ public class Workout {
     @JoinColumn(name = "user_id") // Nome da coluna no banco (FK)
     private User user;
 
-    // Construtor que fará o teste passar
-    public Workout(String title, LocalDateTime dateTime, Double distanceInKm, Integer durationInMinutes,User user) {
+    public Workout(String title, LocalDateTime dateTime, Double distanceInKm, Integer durationInMinutes, User user) {
+        apply(title, dateTime, distanceInKm, durationInMinutes);
+        this.user = user;
+    }
+
+    /** Edita o treino aplicando as mesmas regras da criação. */
+    public void update(String title, LocalDateTime dateTime, Double distanceInKm, Integer durationInMinutes) {
+        apply(title, dateTime, distanceInKm, durationInMinutes);
+    }
+
+    private void apply(String title, LocalDateTime dateTime, Double distanceInKm, Integer durationInMinutes) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("O título do treino é obrigatório.");
+        }
         if (distanceInKm == null || distanceInKm <= 0) {
             throw new IllegalArgumentException("A distância deve ser positiva.");
         }
@@ -35,11 +46,9 @@ public class Workout {
         if (dateTime == null || dateTime.isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("A data do treino não pode ser no passado.");
         }
-        
-        this.title = title;
+        this.title = title.trim();
         this.dateTime = dateTime;
         this.distanceInKm = distanceInKm;
         this.durationInMinutes = durationInMinutes;
-        this.user=user;
     }
 }

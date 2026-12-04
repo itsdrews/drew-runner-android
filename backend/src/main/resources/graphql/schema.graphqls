@@ -1,5 +1,4 @@
 type Query {
-  # Query placeholder para o schema ser válido
   workouts: [Workout]
 }
 
@@ -35,10 +34,6 @@ input UserInput {
   name: String!
   email: String!
   password: String!
-}
-
-extend type Query {
-  users: [User]
 }
 
 extend type Mutation {
