@@ -1,0 +1,23 @@
+fragment WorkoutFields on Workout {
+  id
+  title
+  dateTime
+  distanceInKm
+  durationInMinutes
+}
+
+query Workouts {
+  workouts { ...WorkoutFields }
+}
+
+mutation ScheduleWorkout($input: WorkoutInput!) {
+  scheduleWorkout(input: $input) { ...WorkoutFields }
+}
+
+mutation UpdateWorkout($id: ID!, $input: WorkoutInput!) {
+  updateWorkout(id: $id, input: $input) { ...WorkoutFields }
+}
+
+mutation DeleteWorkout($id: ID!) {
+  deleteWorkout(id: $id)
+}

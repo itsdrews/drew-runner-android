@@ -1,0 +1,13 @@
+mutation Login($input: LoginInput!) {
+  login(input: $input) {
+    token
+    user { id name email }
+  }
+}
+
+mutation Register($input: UserInput!) {
+  register(input: $input) {
+    token
+    user { id name email }
+  }
+}
