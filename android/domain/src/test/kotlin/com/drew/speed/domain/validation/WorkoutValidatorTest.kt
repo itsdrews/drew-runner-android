@@ -1,11 +1,11 @@
 package com.drew.speed.domain.validation
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 class WorkoutValidatorTest {
     private val now = LocalDateTime.of(2026, 12, 3, 10, 0)
@@ -17,7 +17,7 @@ class WorkoutValidatorTest {
         date: LocalDate? = tomorrow,
         time: LocalTime? = sixThirty,
         distance: String = "12,5",
-        duration: String = "75",
+        duration: String = "75"
     ) = WorkoutValidator.validate(title, date, time, distance, duration, now)
 
     @Test

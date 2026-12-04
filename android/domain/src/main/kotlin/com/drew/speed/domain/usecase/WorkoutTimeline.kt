@@ -4,11 +4,11 @@ import com.drew.speed.domain.model.CompletedRun
 import com.drew.speed.domain.model.Workout
 import java.time.LocalDateTime
 
-/** Lista dividida em próximos treinos (do mais próximo ao mais distante) e anteriores (do mais recente ao mais antigo). */
-data class WorkoutTimeline(
-    val upcoming: List<Workout>,
-    val past: List<Workout>,
-) {
+/**
+ * Lista dividida em próximos treinos (do mais próximo ao mais distante)
+ * e anteriores (do mais recente ao mais antigo).
+ */
+data class WorkoutTimeline(val upcoming: List<Workout>, val past: List<Workout>) {
     val isEmpty: Boolean get() = upcoming.isEmpty() && past.isEmpty()
 
     companion object {
@@ -16,7 +16,7 @@ data class WorkoutTimeline(
             val (past, upcoming) = workouts.partition { it.isPast(now) }
             return WorkoutTimeline(
                 upcoming = upcoming.sortedWith(compareBy<Workout> { it.dateTime }.thenBy { it.id }),
-                past = past.sortedWith(compareByDescending<Workout> { it.dateTime }.thenBy { it.id }),
+                past = past.sortedWith(compareByDescending<Workout> { it.dateTime }.thenBy { it.id })
             )
         }
     }

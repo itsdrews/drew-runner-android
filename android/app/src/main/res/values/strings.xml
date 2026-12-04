@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Drew Speed</string>
+    <string name="brand_drew">Drew</string>
+    <string name="brand_speed">⚡Speed</string>
+
+    <!-- Comuns -->
+    <string name="field_email">E-mail</string>
+    <string name="field_password">Senha</string>
+    <string name="field_name">Nome</string>
+    <string name="password_show">Mostrar senha</string>
+    <string name="password_hide">Ocultar senha</string>
+    <string name="error_email_invalid">Informe um e-mail válido.</string>
+    <string name="error_password_short">A senha precisa ter pelo menos %1$d caracteres.</string>
+    <string name="error_name_short">O nome precisa ter pelo menos %1$d caracteres.</string>
+    <string name="error_network">Não foi possível falar com o servidor. Verifique sua conexão.</string>
+    <string name="error_not_found">Treino não encontrado.</string>
+    <string name="error_generic">Algo deu errado. Tente novamente.</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_ok">OK</string>
+    <string name="loading">Carregando</string>
+
+    <!-- Login -->
+    <string name="login_title">Entrar</string>
+    <string name="login_subtitle">Seus treinos, no seu ritmo.</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_error_credentials">E-mail ou senha inválidos. Tente novamente.</string>
+    <string name="login_to_register">Não tem conta? Cadastre-se</string>
+    <string name="login_session_expired">Sua sessão expirou. Entre novamente.</string>
+
+    <!-- Cadastro -->
+    <string name="register_title">Criar conta</string>
+    <string name="register_submit">Cadastrar</string>
+    <string name="register_to_login">Já tem conta? Entrar</string>
+
+    <!-- Lista -->
+    <string name="workouts_title">Meus Treinos</string>
+    <string name="workouts_logout">Sair</string>
+    <string name="workouts_add">Agendar treino</string>
+    <string name="workouts_empty">Nenhum treino encontrado. Hora de se mexer! ⚡</string>
+    <string name="workouts_upcoming">Próximos</string>
+    <string name="workouts_past">Anteriores</string>
+    <string name="workouts_open">Editar treino</string>
+    <string name="workout_distance">%1$s km</string>
+    <string name="workout_duration">%1$d min</string>
+    <string name="workout_completed">Concluído · %1$s km em %2$d min</string>
+    <string name="workout_completed_no_distance">Concluído · %1$d min</string>
+
+    <!-- Health Connect -->
+    <string name="health_connect_title">Conecte o Health Connect</string>
+    <string name="health_connect_body">Marque automaticamente os treinos que você já correu e veja seus treinos agendados no Health Connect.</string>
+    <string name="health_connect_action">Conectar</string>
+    <string name="health_update_body">Atualize o Health Connect para marcar automaticamente os treinos que você já correu.</string>
+    <string name="health_update_action">Atualizar</string>
+    <string name="health_dismiss">Agora não</string>
+    <string name="health_permissions_denied">Sem permissão, o app não consegue ler suas corridas.</string>
+    <string name="health_privacy_title">Seus dados de saúde</string>
+    <string name="health_privacy_body">O Drew Speed lê do Health Connect apenas as suas sessões de corrida e a distância percorrida, para marcar como concluídos os treinos que você já fez. Ele também grava seus treinos agendados como sessões planejadas, para que apareçam em outros apps de corrida.\n\nEsses dados ficam no seu aparelho: o app não os envia ao servidor do Drew Speed nem a terceiros. Você pode revogar o acesso a qualquer momento nas configurações do Health Connect.</string>
+
+    <!-- Formulário -->
+    <string name="form_title_create">Agendar Treino</string>
+    <string name="form_title_edit">Editar Treino</string>
+    <string name="form_activity">Atividade</string>
+    <string name="form_date">Data</string>
+    <string name="form_time">Hora</string>
+    <string name="form_distance">Distância (km)</string>
+    <string name="form_duration">Tempo (min)</string>
+    <string name="form_pick_date">Escolher data</string>
+    <string name="form_pick_time">Escolher hora</string>
+    <string name="form_save">Salvar</string>
+    <string name="form_update">Atualizar</string>
+    <string name="form_delete">Excluir Treino</string>
+    <string name="form_delete_confirm_title">Excluir treino?</string>
+    <string name="form_delete_confirm_body">\"%1$s\" será excluído. Essa ação não pode ser desfeita.</string>
+    <string name="form_delete_confirm_action">Excluir</string>
+    <string name="form_error_title">O título precisa ter pelo menos %1$d caracteres.</string>
+    <string name="form_error_date_required">Escolha a data.</string>
+    <string name="form_error_time_required">Escolha a hora.</string>
+    <string name="form_error_date_past">A data do treino não pode ser no passado.</string>
+    <string name="form_error_distance_invalid">Informe a distância em km.</string>
+    <string name="form_error_distance_small">A distância mínima é %1$s km.</string>
+    <string name="form_error_duration_invalid">Informe o tempo em minutos inteiros.</string>
+    <string name="form_error_duration_small">O tempo mínimo é %1$d min.</string>
+</resources>

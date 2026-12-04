@@ -7,7 +7,7 @@ data class CompletedRun(
     val start: LocalDateTime,
     val end: LocalDateTime,
     val distanceInKm: Double?,
-    val sourceApp: String?,
+    val sourceApp: String?
 ) {
     val durationInMinutes: Int get() = java.time.Duration.between(start, end).toMinutes().toInt()
 }

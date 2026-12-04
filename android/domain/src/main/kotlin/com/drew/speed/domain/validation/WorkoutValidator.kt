@@ -15,7 +15,7 @@ enum class WorkoutFieldError {
     DISTANCE_INVALID,
     DISTANCE_TOO_SMALL,
     DURATION_INVALID,
-    DURATION_TOO_SMALL,
+    DURATION_TOO_SMALL
 }
 
 sealed interface WorkoutValidation {
@@ -43,7 +43,7 @@ object WorkoutValidator {
         time: LocalTime?,
         distanceText: String,
         durationText: String,
-        now: LocalDateTime,
+        now: LocalDateTime
     ): WorkoutValidation {
         val errors = linkedMapOf<WorkoutField, WorkoutFieldError>()
 
@@ -78,8 +78,8 @@ object WorkoutValidator {
                 title = title.trim(),
                 dateTime = dateTime!!.withSecond(0).withNano(0),
                 distanceInKm = distance!!,
-                durationInMinutes = duration!!,
-            ),
+                durationInMinutes = duration!!
+            )
         )
     }
 }

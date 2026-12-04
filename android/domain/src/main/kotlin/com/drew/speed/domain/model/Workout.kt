@@ -8,7 +8,7 @@ data class Workout(
     val title: String,
     val dateTime: LocalDateTime,
     val distanceInKm: Double,
-    val durationInMinutes: Int,
+    val durationInMinutes: Int
 ) {
     fun isPast(now: LocalDateTime): Boolean = dateTime.isBefore(now)
 }
@@ -18,5 +18,5 @@ data class WorkoutDraft(
     val title: String,
     val dateTime: LocalDateTime,
     val distanceInKm: Double,
-    val durationInMinutes: Int,
+    val durationInMinutes: Int
 )

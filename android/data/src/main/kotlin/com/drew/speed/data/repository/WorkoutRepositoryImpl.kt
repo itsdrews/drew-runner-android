@@ -15,19 +15,19 @@ import com.drew.speed.domain.model.Workout
 import com.drew.speed.domain.model.WorkoutDraft
 import com.drew.speed.domain.repository.HealthRepository
 import com.drew.speed.domain.repository.WorkoutRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.combine
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 
 @Singleton
 class WorkoutRepositoryImpl @Inject constructor(
     private val apollo: ApolloClient,
     private val session: SessionStorage,
-    private val health: HealthRepository,
+    private val health: HealthRepository
 ) : WorkoutRepository {
 
     /** Lista em memória, marcada com o token que a buscou: outra sessão nunca vê os treinos da anterior. */
@@ -93,7 +93,7 @@ class WorkoutRepositoryImpl @Inject constructor(
         title = title,
         dateTime = dateTime.format(ISO_LOCAL),
         distanceInKm = distanceInKm,
-        durationInMinutes = durationInMinutes,
+        durationInMinutes = durationInMinutes
     )
 
     private fun WorkoutFields.toDomain(): Workout? {
@@ -102,7 +102,7 @@ class WorkoutRepositoryImpl @Inject constructor(
             title = title.orEmpty(),
             dateTime = dateTime?.let { runCatching { LocalDateTime.parse(it) }.getOrNull() } ?: return null,
             distanceInKm = distanceInKm ?: 0.0,
-            durationInMinutes = durationInMinutes ?: 0,
+            durationInMinutes = durationInMinutes ?: 0
         )
     }
 

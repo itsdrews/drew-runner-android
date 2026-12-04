@@ -9,17 +9,15 @@ import com.drew.speed.data.network.toResult
 import com.drew.speed.data.session.SessionStorage
 import com.drew.speed.domain.model.User
 import com.drew.speed.domain.repository.AuthRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
-class AuthRepositoryImpl @Inject constructor(
-    private val apollo: ApolloClient,
-    private val session: SessionStorage,
-) : AuthRepository {
+class AuthRepositoryImpl @Inject constructor(private val apollo: ApolloClient, private val session: SessionStorage) :
+    AuthRepository {
 
     override val isLoggedIn: Flow<Boolean> = session.token.map { it != null }.distinctUntilChanged()
 
