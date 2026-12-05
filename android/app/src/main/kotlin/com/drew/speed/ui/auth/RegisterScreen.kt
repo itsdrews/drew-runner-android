@@ -6,9 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drew.speed.R
 import com.drew.speed.domain.validation.AuthValidator
@@ -45,7 +46,11 @@ fun RegisterContent(
             value = state.name,
             onValueChange = onNameChange,
             label = stringResource(R.string.field_name),
-            error = stringResource(R.string.error_name_short, AuthValidator.MIN_NAME_LENGTH).takeIf {
+            error = pluralStringResource(
+                R.plurals.error_name_short,
+                AuthValidator.MIN_NAME_LENGTH,
+                AuthValidator.MIN_NAME_LENGTH
+            ).takeIf {
                 state.showNameError
             }
         )
@@ -61,7 +66,11 @@ fun RegisterContent(
             onValueChange = onPasswordChange,
             visible = state.passwordVisible,
             onToggleVisibility = onTogglePassword,
-            error = stringResource(R.string.error_password_short, AuthValidator.MIN_PASSWORD_LENGTH)
+            error = pluralStringResource(
+                R.plurals.error_password_short,
+                AuthValidator.MIN_PASSWORD_LENGTH,
+                AuthValidator.MIN_PASSWORD_LENGTH
+            )
                 .takeIf { state.showPasswordError },
             onDone = onSubmit
         )

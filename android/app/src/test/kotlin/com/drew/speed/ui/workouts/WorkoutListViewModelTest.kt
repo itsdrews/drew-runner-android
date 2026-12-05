@@ -13,6 +13,7 @@ import com.drew.speed.ui.MainDispatcherExtension
 import com.drew.speed.ui.NOW
 import com.drew.speed.ui.common.UiText
 import com.drew.speed.ui.failure
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class WorkoutListViewModelTest {
     @JvmField
     @RegisterExtension

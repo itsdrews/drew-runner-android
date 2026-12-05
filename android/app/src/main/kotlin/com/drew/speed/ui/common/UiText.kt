@@ -8,7 +8,7 @@ import com.drew.speed.domain.model.DomainError
 
 /** Texto vindo do ViewModel: um recurso (traduzível) ou uma mensagem pronta do servidor. */
 sealed interface UiText {
-    data class Res(@StringRes val id: Int, val args: List<Any> = emptyList()) : UiText
+    data class Res(@param:StringRes val id: Int, val args: List<Any> = emptyList()) : UiText
 
     data class Raw(val text: String) : UiText
 

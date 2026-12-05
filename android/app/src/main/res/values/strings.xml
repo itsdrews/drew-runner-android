@@ -11,15 +11,20 @@
     <string name="password_show">Mostrar senha</string>
     <string name="password_hide">Ocultar senha</string>
     <string name="error_email_invalid">Informe um e-mail válido.</string>
-    <string name="error_password_short">A senha precisa ter pelo menos %1$d caracteres.</string>
-    <string name="error_name_short">O nome precisa ter pelo menos %1$d caracteres.</string>
+    <plurals name="error_password_short">
+        <item quantity="one">A senha precisa ter pelo menos %1$d caractere.</item>
+        <item quantity="other">A senha precisa ter pelo menos %1$d caracteres.</item>
+    </plurals>
+    <plurals name="error_name_short">
+        <item quantity="one">O nome precisa ter pelo menos %1$d caractere.</item>
+        <item quantity="other">O nome precisa ter pelo menos %1$d caracteres.</item>
+    </plurals>
     <string name="error_network">Não foi possível falar com o servidor. Verifique sua conexão.</string>
     <string name="error_not_found">Treino não encontrado.</string>
     <string name="error_generic">Algo deu errado. Tente novamente.</string>
     <string name="action_back">Voltar</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_ok">OK</string>
-    <string name="loading">Carregando</string>
 
     <!-- Login -->
     <string name="login_title">Entrar</string>
@@ -41,7 +46,6 @@
     <string name="workouts_empty">Nenhum treino encontrado. Hora de se mexer! ⚡</string>
     <string name="workouts_upcoming">Próximos</string>
     <string name="workouts_past">Anteriores</string>
-    <string name="workouts_open">Editar treino</string>
     <string name="workout_distance">%1$s km</string>
     <string name="workout_duration">%1$d min</string>
     <string name="workout_completed">Concluído · %1$s km em %2$d min</string>
@@ -74,7 +78,10 @@
     <string name="form_delete_confirm_title">Excluir treino?</string>
     <string name="form_delete_confirm_body">\"%1$s\" será excluído. Essa ação não pode ser desfeita.</string>
     <string name="form_delete_confirm_action">Excluir</string>
-    <string name="form_error_title">O título precisa ter pelo menos %1$d caracteres.</string>
+    <plurals name="form_error_title">
+        <item quantity="one">O título precisa ter pelo menos %1$d caractere.</item>
+        <item quantity="other">O título precisa ter pelo menos %1$d caracteres.</item>
+    </plurals>
     <string name="form_error_date_required">Escolha a data.</string>
     <string name="form_error_time_required">Escolha a hora.</string>
     <string name="form_error_date_past">A data do treino não pode ser no passado.</string>

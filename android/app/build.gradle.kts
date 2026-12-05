@@ -53,6 +53,8 @@ android {
     lint {
         warningsAsErrors = false
         abortOnError = true
+        // O corretor do lint usa dicionário em inglês e marca palavras em português ("momento").
+        disable += "Typos"
     }
 }
 

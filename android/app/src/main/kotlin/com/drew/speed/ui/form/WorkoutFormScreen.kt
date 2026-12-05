@@ -48,12 +48,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drew.speed.R
 import com.drew.speed.domain.validation.WorkoutField
@@ -344,7 +345,11 @@ private fun TimePickerModal(initial: LocalTime?, onConfirm: (LocalTime) -> Unit,
 
 @Composable
 private fun WorkoutFieldError.message(): String = when (this) {
-    WorkoutFieldError.TITLE_TOO_SHORT -> stringResource(R.string.form_error_title, WorkoutValidator.MIN_TITLE_LENGTH)
+    WorkoutFieldError.TITLE_TOO_SHORT -> pluralStringResource(
+        R.plurals.form_error_title,
+        WorkoutValidator.MIN_TITLE_LENGTH,
+        WorkoutValidator.MIN_TITLE_LENGTH
+    )
     WorkoutFieldError.DATE_REQUIRED -> stringResource(R.string.form_error_date_required)
     WorkoutFieldError.TIME_REQUIRED -> stringResource(R.string.form_error_time_required)
     WorkoutFieldError.DATE_IN_PAST -> stringResource(R.string.form_error_date_past)

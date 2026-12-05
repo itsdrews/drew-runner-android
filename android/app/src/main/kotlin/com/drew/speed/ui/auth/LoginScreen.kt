@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -26,7 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drew.speed.R
 import com.drew.speed.domain.validation.AuthValidator
@@ -74,7 +75,11 @@ fun LoginContent(
             onValueChange = onPasswordChange,
             visible = state.passwordVisible,
             onToggleVisibility = onTogglePassword,
-            error = stringResource(R.string.error_password_short, AuthValidator.MIN_PASSWORD_LENGTH)
+            error = pluralStringResource(
+                R.plurals.error_password_short,
+                AuthValidator.MIN_PASSWORD_LENGTH,
+                AuthValidator.MIN_PASSWORD_LENGTH
+            )
                 .takeIf { state.showPasswordError },
             onDone = onSubmit
         )
