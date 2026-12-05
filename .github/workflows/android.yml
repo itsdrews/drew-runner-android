@@ -43,13 +43,13 @@ jobs:
 
       - name: Relatórios
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: reports
           path: android/**/build/reports/
 
       - name: APK de debug
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: drew-speed-debug
           path: android/app/build/outputs/apk/debug/*.apk
