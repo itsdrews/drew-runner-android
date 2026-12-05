@@ -190,6 +190,5 @@ Ajustes feitos para o port Android (commit `2dd3ba6`), conforme a [especificaç�
 
 ## Pontos de atenção
 
-- `CorsConfig` e o `@CrossOrigin` do `WorkoutController` ainda liberam `http://localhost:4200`, a origem do Angular removido. O app Android não usa CORS, então dá para apagar.
-- `src/main/resources/graphql/text.txt` é um arquivo vazio que sobrou e pode ser removido.
+- Não há CORS configurado. O app Android não precisa dele. Se um dia houver um cliente web, configure a origem dele num `WebMvcConfigurer`.
 - Não há paginação em `workouts` nem limite de tentativas no login.
