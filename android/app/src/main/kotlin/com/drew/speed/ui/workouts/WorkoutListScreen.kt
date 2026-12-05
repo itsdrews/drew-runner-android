@@ -56,6 +56,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drew.speed.R
 import com.drew.speed.data.health.HealthConnectRepository
+import com.drew.speed.debug.DebugFakeRunAction
 import com.drew.speed.domain.model.CompletedRun
 import com.drew.speed.domain.model.Workout
 import com.drew.speed.ui.common.BrandTitle
@@ -101,7 +102,14 @@ fun WorkoutListScreen(
                 context.startActivity(Intent(Intent.ACTION_VIEW, HealthConnectRepository.PLAY_STORE_URI.toUri()))
             }
         },
-        onDismissHealth = viewModel::onDismissHealthBanner
+        onDismissHealth = viewModel::onDismissHealthBanner,
+        debugActions = {
+            // Só existe no build de debug (src/debug); no release é vazio.
+            DebugFakeRunAction(
+                pendingWorkouts = state.past.filter { it.completedRun == null }.map { it.workout },
+                onWritten = viewModel::onRefresh
+            )
+        }
     )
 }
 
@@ -116,13 +124,15 @@ fun WorkoutListContent(
     onLogout: () -> Unit,
     onConnectHealth: () -> Unit,
     onUpdateHealth: () -> Unit,
-    onDismissHealth: () -> Unit
+    onDismissHealth: () -> Unit,
+    debugActions: @Composable () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { BrandTitle() },
                 actions = {
+                    debugActions()
                     TextButton(onClick = onLogout) {
                         Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null)
                         Spacer(Modifier.width(6.dp))

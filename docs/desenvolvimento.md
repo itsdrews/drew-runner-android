@@ -81,7 +81,8 @@ Para abrir no Android Studio, use a pasta `android/`, não a raiz do repositóri
 | 7 | Tocar no card → Excluir → confirmar | O treino some |
 | 8 | Fechar o app à força e reabrir | Continua logado |
 | 9 | Banner → Conectar → permitir | O banner some. Um treino novo aparece em Health Connect → Data and access → **Training plans** |
-| 10 | Sair e reabrir o app | Tela de login |
+| 10 | Agendar um treino para daqui a 1–2 minutos, esperar ele passar, puxar a lista para atualizar e tocar no 🐞 (só no debug) → permitir | O treino em "Anteriores" ganha o selo "Concluído · X km em Y min", que continua depois de reabrir o app |
+| 11 | Sair e reabrir o app | Tela de login |
 
 ## 5. Testes automatizados
 

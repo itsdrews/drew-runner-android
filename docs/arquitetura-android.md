@@ -188,6 +188,13 @@ Entrar tira o login da pilha, e perder a sessão limpa a pilha inteira. Enquanto
 | `debug` | `-PdrewSpeedDebugApiUrl`, padrão `http://10.0.2.2:8080/graphql` (o `localhost` da máquina visto do emulador) | Texto puro liberado para qualquer host, para alcançar o backend local pelo emulador ou pela rede de casa (`src/debug/res/xml/network_security_config.xml`) |
 | `release` | `-PdrewSpeedReleaseApiUrl`, **obrigatório e com HTTPS** (o build falha sem ele) | Só HTTPS. R8 ligado (`isMinifyEnabled`) |
 
+### Ferramenta de debug: corrida falsa
+
+O build `debug` tem um botão 🐞 na barra da tela "Meus Treinos" (`src/debug/kotlin/com/drew/speed/debug/DebugActions.kt`). Ele grava no Health Connect uma `ExerciseSessionRecord` RUNNING e um `DistanceRecord` para cada treino passado que ainda não tem corrida. Os registros usam o horário, a distância e a duração do treino e terminam no máximo em "agora". Depois disso a lista é recarregada. Serve para testar a marcação de concluído no emulador, onde nenhum app registra corridas.
+
+- As permissões `WRITE_EXERCISE` e `WRITE_DISTANCE` são pedidas só quando você toca no botão e só existem no manifesto de debug (`src/debug/AndroidManifest.xml`).
+- No `release`, `DebugFakeRunAction` é uma função vazia (`src/release/...`), e o app não declara essas permissões.
+
 ## Testes
 
 ```bash
@@ -207,4 +214,4 @@ cd android
 
 - **Treinos passados não podem ser editados.** O backend recusa data no passado tanto na criação quanto na edição, e o formulário aplica a mesma regra. Excluir funciona.
 - **A lista de treinos não é paginada.** O backend devolve todos os treinos do usuário.
-- **Marcar como concluído** depende de outro app (Mi Fitness, Samsung Health, Strava…) gravar a corrida no Health Connect. Esse fluxo ainda não foi testado num aparelho real.
+- **Marcar como concluído** depende de outro app (Mi Fitness, Samsung Health, Strava…) gravar a corrida no Health Connect. No emulador, o fluxo foi testado com a [corrida falsa de debug](#ferramenta-de-debug-corrida-falsa), mas ainda não com um app real num aparelho.
